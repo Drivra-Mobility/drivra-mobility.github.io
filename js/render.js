@@ -1,40 +1,97 @@
 // HTML templates for each route. Pure functions: data in, markup out.
 
-function photoSlot(placeholder, extraClass = "", photo = "") {
-  const src = photo || "/assets/logo.png";
-  const cls = photo ? `photo-slot photo-slot-filled ${extraClass}` : `photo-slot ${extraClass}`;
+import { OFFICE, OFFERINGS, RIDE_TO_OWN, FLEET, MORE, MISSION, VISION, ENGINE } from "./data.js";
+
+const np = (text, cls = "np") => `<span class="${cls}" lang="ne">${text}</span>`;
+
+// The one rider action on every page: come to the office.
+function visitButton(cls = "btn btn-primary") {
   return `
-    <div class="${cls}">
-      <img src="${src}" alt="${placeholder}" loading="lazy">
-    </div>`;
+    <a href="/contact" class="${cls} btn-bi">
+      <span>Visit our office</span>
+      ${np("हाम्रो कार्यालयमा आउनुहोस्")}
+    </a>`;
 }
 
-function ventureCard(v, i) {
-  const media = v.photo
-    ? `<div class="venture-row-media"><img src="${v.photo}" alt="${v.name}" loading="lazy"></div>`
-    : "";
+function visitPoster(title = "Come and see us at Chandol Chowk.") {
   return `
-    <a href="/ventures/${v.id}" class="venture-row reveal" style="transition-delay:${i * 60}ms">
+    <section class="poster reveal">
+      <div class="poster-inner">
+        <div>
+          <h2>${title}</h2>
+          <p class="poster-sub">${OFFICE.address} ${np(OFFICE.addressNp)}</p>
+        </div>
+        ${visitButton("btn")}
+      </div>
+    </section>`;
+}
+
+function offeringRow(o, i) {
+  return `
+    <a href="${o.path}" class="venture-row venture-row-text reveal" style="transition-delay:${i * 60}ms">
       <span class="venture-row-index">${String(i + 1).padStart(2, "0")}</span>
       <div class="venture-row-main">
-        <span class="card-kicker">${v.category}</span>
-        <h3 class="card-title">${v.name}</h3>
-        <p class="card-body">${v.tagline}</p>
+        <span class="card-kicker">${o.status}</span>
+        <h3 class="card-title">${o.name}</h3>
+        <p class="card-body">${o.tagline}</p>
+        ${np(o.np, "np np-card")}
       </div>
-      ${media}
       <span class="card-link">Learn more →</span>
     </a>`;
 }
 
-export function renderHome(ventures) {
+function steps(list) {
+  return `
+    <div class="mission-grid mission-grid-4">
+      ${list
+        .map(
+          (s, i) => `
+        <div class="mission-col reveal" style="transition-delay:${i * 60}ms">
+          <span class="mission-index">${String(i + 1).padStart(2, "0")}</span>
+          <h4>${s.title}</h4>
+          <p>${s.body}</p>
+        </div>`
+        )
+        .join("")}
+    </div>`;
+}
+
+function sectionHead(kicker, title) {
+  return `
+      <div class="section-head reveal">
+        <div class="section-head-text">
+          <p class="kicker">${kicker}</p>
+          <h2 class="section-title">${title}</h2>
+        </div>
+      </div>`;
+}
+
+function pageHero(o) {
+  return `
+    <section class="venture-hero reveal">
+      <a href="/" class="back-link">← Home</a>
+      <span class="status-label">${o.status}</span>
+      <h1 class="venture-title">${o.name}</h1>
+      <p class="hero-body">${o.tagline}</p>
+      ${np(o.np, "np np-lead")}
+    </section>`;
+}
+
+export function renderHome() {
+  const r2o = RIDE_TO_OWN;
   return `
     <section class="home-hero">
       <div class="reveal">
-        <h1 class="hero-title">Nepal's mobility infrastructure, built end to end.</h1>
-        <p class="hero-body">We operate fleets, build technology and trade vehicles across ride-hailing, delivery, financing and electric mobility. One company, several ventures, all built for Nepal's roads.</p>
+        <p class="hero-kicker">RIDE-HAILING IN KATHMANDU</p>
+        <h1 class="hero-title">Ride with Drivra. Own your two&#8209;wheeler.</h1>
+        ${np("Drivra सँग राइड गर्नुहोस्, आफ्नै बाइकको मालिक बन्नुहोस्।", "np np-lead")}
+        <p class="hero-body">We help people across Nepal earn a steadier income from ride-hailing, and own the two-wheeler they earn with.</p>
         <div class="hero-cta-row">
-          <a href="#ventures" class="btn btn-primary">See our ventures</a>
-          <a href="/contact" class="btn btn-secondary">Partner with us</a>
+          ${visitButton()}
+          <a href="/ride-to-own" class="btn btn-secondary btn-bi">
+            <span>How Ride to Own works</span>
+            ${np("राइड टु ओन कसरी काम गर्छ")}
+          </a>
         </div>
       </div>
       <div class="hero-visual reveal">
@@ -88,119 +145,144 @@ export function renderHome(ventures) {
       </div>
     </section>
 
-    <section class="section" id="ventures">
-      <div class="section-head reveal">
-        <div class="section-head-text">
-          <p class="kicker">What we build</p>
-          <h2 class="section-title">Five ventures, one mobility platform.</h2>
-        </div>
-      </div>
+    <section class="section" id="offer">
+      ${sectionHead("What we offer", "Two ways to ride with Drivra.")}
       <div class="venture-list">
-        ${ventures.map(ventureCard).join("")}
+        ${OFFERINGS.map(offeringRow).join("")}
       </div>
     </section>
 
     <section class="section">
-      <div class="section-head reveal">
-        <div class="section-head-text">
-          <p class="kicker">How it fits together</p>
-          <h2 class="section-title">Our platform runs on three pillars.</h2>
+      ${sectionHead("Drivra Ride to Own", "From your first ride to owning the bike.")}
+      ${steps(r2o.steps)}
+    </section>
+
+    <section class="section">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <p class="kicker">Fair by design</p>
+          <h2 class="section-title">A plan you can keep up with in a weak week.</h2>
+          <p class="body-text body-text-spaced">${r2o.data[1]}</p>
         </div>
-      </div>
-      <div class="mission-grid">
-        <div class="mission-col reveal" style="transition-delay:0ms">
-          <span class="mission-index">01</span>
-          <h4>Operations</h4>
-          <p>Fleet operation</p>
-          <p>Ride-hailing partner network</p>
-          <p>Drivra Express delivery operations</p>
-        </div>
-        <div class="mission-col reveal" style="transition-delay:60ms">
-          <span class="mission-index">02</span>
-          <h4>Technology</h4>
-          <p>Fleet management systems</p>
-          <p>Rent-to-own financing</p>
-        </div>
-        <div class="mission-col reveal" style="transition-delay:120ms">
-          <span class="mission-index">03</span>
-          <h4>Trading</h4>
-          <p>Vehicle import</p>
-          <p>Charging stations</p>
+        <div class="reveal" style="transition-delay:70ms">
+          ${r2o.fair.map((f) => `<p class="audience-item">${f}</p>`).join("")}
         </div>
       </div>
     </section>
 
-    <section class="poster reveal">
-      <div class="poster-inner">
-        <h2>Building Nepal's mobility infrastructure.</h2>
-        <a href="/contact" class="btn">Get in touch</a>
-      </div>
-    </section>`;
+    ${visitPoster()}`;
 }
 
-export function renderVenture(v) {
-  const cta = `
-        <div class="cta-block">
-          <a href="/contact" class="btn btn-primary">Get in touch</a>
-        </div>`;
-
-  const driveToOwn = v.driveToOwn
-    ? `
-    <section class="section">
-      <div class="section-head">
-        <div class="section-head-text">
-          <p class="kicker">How drive-to-own works</p>
-          <h2 class="section-title">Drive on the platform, make structured payments, own the vehicle.</h2>
-        </div>
-      </div>
-      <div class="mission-grid">
-        ${v.driveToOwn.steps
-          .map(
-            (s, i) => `
-          <div class="mission-col reveal" style="transition-delay:${i * 60}ms">
-            <span class="mission-index">${String(i + 1).padStart(2, "0")}</span>
-            <h4>${s.title}</h4>
-            <p>${s.body}</p>
-          </div>`
-          )
-          .join("")}
-      </div>
-      <div class="venture-body-grid">
-        <div>
-          <h3 class="subhead">Why drive-to-own</h3>
-          ${v.driveToOwn.highlights.map((h) => `<p class="audience-item">${h}</p>`).join("")}
-        </div>
-      </div>
-    </section>`
-    : "";
-
+export function renderRideToOwn() {
+  const o = OFFERINGS.find((x) => x.id === "ride-to-own");
+  const r = RIDE_TO_OWN;
   return `
-    <section class="venture-hero reveal">
-      <a href="/" class="back-link">← All ventures</a>
-      <span class="hero-kicker">${v.category}</span>
-      <h1 class="venture-title">${v.name}</h1>
-      <p class="hero-body">${v.tagline}</p>
-      ${v.tag ? `<span class="status-label">${v.tag}</span>` : ""}
+    ${pageHero(o)}
+
+    <section class="section section-tight">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <h3 class="subhead">The problem we solve</h3>
+          ${r.problem.map((p) => `<p class="body-text">${p}</p>`).join("")}
+        </div>
+        <div class="reveal" style="transition-delay:70ms">
+          <h3 class="subhead">Who it's for</h3>
+          <p class="audience-item">Riders in our fleet and our Yango park who want a bike of their own</p>
+          <p class="audience-item">People from across Nepal who come to Kathmandu for ride-hailing work</p>
+          <p class="audience-item">Riders who cannot get a bank loan or pay a large down payment</p>
+        </div>
+      </div>
     </section>
 
-    <section class="venture-photo-section">
-      ${photoSlot(v.photoPlaceholder, "reveal", v.photo)}
+    <section class="section">
+      ${sectionHead("How it works", "Ride, qualify, pick a plan, own it.")}
+      ${steps(r.steps)}
+    </section>
+
+    <section class="section">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <h3 class="subhead">What's fair about it</h3>
+          ${r.fair.map((f) => `<p class="audience-item">${f}</p>`).join("")}
+        </div>
+        <div class="reveal" style="transition-delay:70ms">
+          <h3 class="subhead">How you pay</h3>
+          ${r.pay.map((p) => `<p class="body-text"><strong>${p.title}.</strong> ${p.body}</p>`).join("")}
+          <h3 class="subhead subhead-spaced">Your record, our tools</h3>
+          ${r.data.map((p) => `<p class="body-text">${p}</p>`).join("")}
+        </div>
+      </div>
     </section>
 
     <section class="section section-tight">
       <div class="venture-body-grid">
         <div class="reveal">
-          <h3 class="subhead">What it is</h3>
-          <p class="body-text">${v.body}</p>
+          <p class="kicker">${r.women.title}</p>
+          ${np(r.women.np, "np np-lead")}
+          <p class="body-text">${r.women.body}</p>
         </div>
         <div class="reveal" style="transition-delay:70ms">
-          <h3 class="subhead">Who it's for</h3>
-          ${v.audienceFor.map((a) => `<p class="audience-item">${a}</p>`).join("")}
+          <h3 class="subhead">Pilot from March 2027</h3>
+          <p class="body-text">Our first riders start in March 2027. To join, come to our office and talk to our team.</p>
+          <div class="cta-block">${visitButton()}</div>
         </div>
       </div>
-      ${cta}
+    </section>`;
+}
+
+export function renderFleet() {
+  const o = OFFERINGS.find((x) => x.id === "fleet");
+  const f = FLEET;
+  return `
+    ${pageHero(o)}
+
+    <section class="section">
+      ${sectionHead("Two ways in", "Ride your own bike, or one of ours.")}
+      <div class="mission-grid mission-grid-2">
+        ${f.ways
+          .map(
+            (w, i) => `
+          <div class="mission-col reveal" style="transition-delay:${i * 60}ms">
+            <span class="mission-index">${String(i + 1).padStart(2, "0")}</span>
+            <h4>${w.title}</h4>
+            <p>${w.body}</p>
+          </div>`
+          )
+          .join("")}
+      </div>
     </section>
-    ${driveToOwn}`;
+
+    <section class="section section-tight">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <h3 class="subhead">What you get</h3>
+          ${f.extras.map((e) => `<p class="audience-item">${e}</p>`).join("")}
+          <p class="body-text body-text-spaced">${f.platforms}</p>
+        </div>
+        <div class="reveal" style="transition-delay:70ms">
+          <h3 class="subhead">Join the fleet</h3>
+          <p class="body-text">Bring your licence and come to our office. Our team will register you and answer your questions.</p>
+          <div class="cta-block">${visitButton()}</div>
+        </div>
+      </div>
+    </section>`;
+}
+
+export function renderMore(m) {
+  return `
+    <section class="venture-hero reveal">
+      <a href="/about" class="back-link">← About Drivra</a>
+      <span class="hero-kicker">ALSO FROM DRIVRA</span>
+      <h1 class="venture-title">${m.name}</h1>
+      <p class="hero-body">${m.tagline}</p>
+    </section>
+
+    <section class="section section-tight">
+      <div class="reveal">
+        <h3 class="subhead">What it is</h3>
+        <p class="body-text">${m.body}</p>
+      </div>
+    </section>`;
 }
 
 function teamCard(member, i) {
@@ -217,17 +299,27 @@ function teamCard(member, i) {
 export function renderAbout(team = []) {
   return `
     <section class="page-hero reveal">
-      <h1 class="page-title">Our vision</h1>
-      <p class="hero-body">Our vision is to build Nepal's leading mobility infrastructure company, enabling ride-hailing, delivery, logistics, EV fleets and future transportation services through technology, operations and strategic partnerships.</p>
+      <p class="hero-kicker">OUR MISSION</p>
+      <h1 class="page-title">${MISSION.replace("two-wheeler", "two&#8209;wheeler")}</h1>
+      <p class="hero-body"><strong>Our vision:</strong> ${VISION}</p>
+    </section>
+
+    <section class="section section-tight">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <h3 class="subhead">How we work</h3>
+          <p class="body-text">${ENGINE}</p>
+          <p class="body-text">On top of it we run <a href="/fleet" class="inline-link">Drivra Fleet</a> and are building <a href="/ride-to-own" class="inline-link">Drivra Ride to Own</a>.</p>
+        </div>
+        <div class="reveal" style="transition-delay:70ms">
+          <h3 class="subhead">Also from Drivra</h3>
+          ${MORE.map((m) => `<p class="audience-item"><a href="${m.path}" class="inline-link">${m.name}</a>: ${m.tagline.charAt(0).toLowerCase()}${m.tagline.slice(1)}</p>`).join("")}
+        </div>
+      </div>
     </section>
 
     <section class="section">
-      <div class="section-head reveal">
-        <div class="section-head-text">
-          <p class="kicker">Who's building it</p>
-          <h2 class="section-title">The team behind Drivra Mobility.</h2>
-        </div>
-      </div>
+      ${sectionHead("Who's building it", "Led by a woman CEO, in Kathmandu.")}
       <div class="team-list">
         ${team.map(teamCard).join("")}
       </div>
@@ -237,13 +329,14 @@ export function renderAbout(team = []) {
 export function renderCareers() {
   return `
     <section class="page-hero reveal">
-      <h1 class="page-title">Build with us</h1>
-      <p class="hero-body">We're growing across every venture, from fleet operations to technology to trading. If you want to build mobility infrastructure for Nepal, we want to hear from you.</p>
+      <h1 class="page-title">Work with us</h1>
+      <p class="hero-body">We hire riders, fleet drivers and office staff in Kathmandu. Come to our office, or send us your CV.</p>
     </section>
 
     <section class="section section-tight">
-      <div class="cta-block reveal">
-        <a href="mailto:salina0124@gmail.com" class="btn btn-primary">Send us your CV</a>
+      <div class="hero-cta-row reveal">
+        ${visitButton()}
+        <a href="mailto:${OFFICE.email}" class="btn btn-secondary">Send us your CV</a>
       </div>
     </section>`;
 }
@@ -251,25 +344,30 @@ export function renderCareers() {
 export function renderContact() {
   return `
     <section class="page-hero reveal">
-      <h1 class="page-title">Get in touch</h1>
+      <h1 class="page-title">Visit our office</h1>
+      ${np("हाम्रो कार्यालयमा आउनुहोस्", "np np-lead")}
+      <p class="hero-body">To ride with Drivra or join Ride to Own, come and talk to our team.</p>
     </section>
 
     <section class="section">
       <div class="contact-grid">
         <div class="reveal">
           <h3 class="subhead">Office</h3>
-          <p class="body-text">Chandol Chowk, Kathmandu - 04, Nepal</p>
+          <p class="body-text">${OFFICE.address}</p>
+          <p class="body-text">${np(OFFICE.addressNp)}</p>
 
           <h3 class="subhead subhead-spaced">Phone</h3>
-          <p class="body-text"><a href="tel:+9779768601858" class="inline-link">+977-9768601858</a></p>
-          <p class="body-text"><a href="tel:+9779768601859" class="inline-link">+977-9768601859</a></p>
+          ${OFFICE.phones
+            .map((p) => `<p class="body-text"><a href="tel:${p.replace(/-/g, "")}" class="inline-link">${p}</a></p>`)
+            .join("")}
 
           <h3 class="subhead subhead-spaced">Email</h3>
-          <p class="body-text"><a href="mailto:salina0124@gmail.com" class="inline-link">salina0124@gmail.com</a></p>
+          <p class="body-text"><a href="mailto:${OFFICE.email}" class="inline-link">${OFFICE.email}</a></p>
         </div>
         <div class="map-container reveal" style="transition-delay:70ms">
           <iframe
-            src="https://www.google.com/maps?q=27.725153866044774,85.33718287246091&z=17&output=embed"
+            src="${OFFICE.map}"
+            title="Map of the Drivra office"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             class="embed-frame map-frame"></iframe>

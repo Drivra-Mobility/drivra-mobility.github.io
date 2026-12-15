@@ -4,6 +4,12 @@
     <loc>https://www.drivra.com.np/</loc>
   </url>
   <url>
+    <loc>https://www.drivra.com.np/ride-to-own</loc>
+  </url>
+  <url>
+    <loc>https://www.drivra.com.np/fleet</loc>
+  </url>
+  <url>
     <loc>https://www.drivra.com.np/about</loc>
   </url>
   <url>
@@ -13,18 +19,6 @@
     <loc>https://www.drivra.com.np/contact</loc>
   </url>
   <url>
-    <loc>https://www.drivra.com.np/ventures/fleet</loc>
-  </url>
-  <url>
-    <loc>https://www.drivra.com.np/ventures/logistics</loc>
-  </url>
-  <url>
-    <loc>https://www.drivra.com.np/ventures/finance</loc>
-  </url>
-  <url>
-    <loc>https://www.drivra.com.np/ventures/trading</loc>
-  </url>
-  <url>
-    <loc>https://www.drivra.com.np/ventures/charge</loc>
+    <loc>https://www.drivra.com.np/express</loc>
   </url>
 </urlset>
