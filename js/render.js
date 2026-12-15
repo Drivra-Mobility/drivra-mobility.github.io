@@ -1,6 +1,6 @@
 // HTML templates for each route. Pure functions: data in, markup out.
 
-import { OFFICE, OFFERINGS, RIDE_TO_OWN, FLEET, MORE, MISSION, VISION, ENGINE } from "./data.js";
+import { OFFICE, OFFERINGS, RIDE_TO_OWN, FLEET, MORE, MISSION, VISION, ENGINE } from "./data.js?v=20261215b";
 
 const np = (text, cls = "np") => `<span class="${cls}" lang="ne">${text}</span>`;
 
