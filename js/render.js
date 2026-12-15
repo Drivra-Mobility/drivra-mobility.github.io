@@ -1,16 +1,20 @@
 // HTML templates for each route. Pure functions: data in, markup out.
 
-import { OFFICE, OFFERINGS, RIDE_TO_OWN, FLEET, MORE, MISSION, VISION, ENGINE } from "./data.js?v=20261215b";
+import { OFFICE, OFFERINGS, RIDE_TO_OWN, FLEET, MORE, MISSION, VISION, ENGINE } from "./data.js?v=20261215c";
 
-const np = (text, cls = "np") => `<span class="${cls}" lang="ne">${text}</span>`;
+function photoSlot(alt, photo, extraClass = "reveal") {
+  return `
+    <section class="venture-photo-section">
+      <div class="photo-slot photo-slot-filled ${extraClass}">
+        <img src="${photo}" alt="${alt}" loading="lazy">
+      </div>
+    </section>`;
+}
 
 // The one rider action on every page: come to the office.
 function visitButton(cls = "btn btn-primary") {
   return `
-    <a href="/contact" class="${cls} btn-bi">
-      <span>Visit our office</span>
-      ${np("हाम्रो कार्यालयमा आउनुहोस्")}
-    </a>`;
+    <a href="/contact" class="${cls}">Visit our office</a>`;
 }
 
 function visitPoster(title = "Come and see us at Chandol Chowk.") {
@@ -19,7 +23,7 @@ function visitPoster(title = "Come and see us at Chandol Chowk.") {
       <div class="poster-inner">
         <div>
           <h2>${title}</h2>
-          <p class="poster-sub">${OFFICE.address} ${np(OFFICE.addressNp)}</p>
+          <p class="poster-sub">${OFFICE.address}</p>
         </div>
         ${visitButton("btn")}
       </div>
@@ -28,14 +32,14 @@ function visitPoster(title = "Come and see us at Chandol Chowk.") {
 
 function offeringRow(o, i) {
   return `
-    <a href="${o.path}" class="venture-row venture-row-text reveal" style="transition-delay:${i * 60}ms">
+    <a href="${o.path}" class="venture-row${o.photo ? "" : " venture-row-text"} reveal" style="transition-delay:${i * 60}ms">
       <span class="venture-row-index">${String(i + 1).padStart(2, "0")}</span>
       <div class="venture-row-main">
         <span class="card-kicker">${o.status}</span>
         <h3 class="card-title">${o.name}</h3>
         <p class="card-body">${o.tagline}</p>
-        ${np(o.np, "np np-card")}
       </div>
+      ${o.photo ? `<div class="venture-row-media"><img src="${o.photo}" alt="${o.name}" loading="lazy"></div>` : ""}
       <span class="card-link">Learn more →</span>
     </a>`;
 }
@@ -73,8 +77,8 @@ function pageHero(o) {
       <span class="status-label">${o.status}</span>
       <h1 class="venture-title">${o.name}</h1>
       <p class="hero-body">${o.tagline}</p>
-      ${np(o.np, "np np-lead")}
-    </section>`;
+    </section>
+    ${o.photo ? photoSlot(o.name, o.photo) : ""}`;
 }
 
 export function renderHome() {
@@ -84,14 +88,10 @@ export function renderHome() {
       <div class="reveal">
         <p class="hero-kicker">RIDE-HAILING IN KATHMANDU</p>
         <h1 class="hero-title">Ride with Drivra. Own your two&#8209;wheeler.</h1>
-        ${np("Drivra सँग राइड गर्नुहोस्, आफ्नै बाइकको मालिक बन्नुहोस्।", "np np-lead")}
         <p class="hero-body">We help people across Nepal earn a steadier income from ride-hailing, and own the two-wheeler they earn with.</p>
         <div class="hero-cta-row">
           ${visitButton()}
-          <a href="/ride-to-own" class="btn btn-secondary btn-bi">
-            <span>How Ride to Own works</span>
-            ${np("राइड टु ओन कसरी काम गर्छ")}
-          </a>
+          <a href="/ride-to-own" class="btn btn-secondary">How Ride to Own works</a>
         </div>
       </div>
       <div class="hero-visual reveal">
@@ -217,11 +217,6 @@ export function renderRideToOwn() {
     <section class="section section-tight">
       <div class="venture-body-grid">
         <div class="reveal">
-          <p class="kicker">${r.women.title}</p>
-          ${np(r.women.np, "np np-lead")}
-          <p class="body-text">${r.women.body}</p>
-        </div>
-        <div class="reveal" style="transition-delay:70ms">
           <h3 class="subhead">Pilot from March 2027</h3>
           <p class="body-text">Our first riders start in March 2027. To join, come to our office and talk to our team.</p>
           <div class="cta-block">${visitButton()}</div>
@@ -276,6 +271,7 @@ export function renderMore(m) {
       <h1 class="venture-title">${m.name}</h1>
       <p class="hero-body">${m.tagline}</p>
     </section>
+    ${m.photo ? photoSlot(m.name, m.photo) : ""}
 
     <section class="section section-tight">
       <div class="reveal">
@@ -345,7 +341,6 @@ export function renderContact() {
   return `
     <section class="page-hero reveal">
       <h1 class="page-title">Visit our office</h1>
-      ${np("हाम्रो कार्यालयमा आउनुहोस्", "np np-lead")}
       <p class="hero-body">To ride with Drivra or join Ride to Own, come and talk to our team.</p>
     </section>
 
@@ -354,7 +349,6 @@ export function renderContact() {
         <div class="reveal">
           <h3 class="subhead">Office</h3>
           <p class="body-text">${OFFICE.address}</p>
-          <p class="body-text">${np(OFFICE.addressNp)}</p>
 
           <h3 class="subhead subhead-spaced">Phone</h3>
           ${OFFICE.phones

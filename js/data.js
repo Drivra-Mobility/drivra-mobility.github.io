@@ -1,11 +1,9 @@
 // Content for the site. Edit here; nothing else needs to change.
 // Rule: every line must agree with Drivra's GSMA Innovation Fund application
 // (December 2026). No counts, revenue or other figures on the site.
-// Nepali lines (np) are drafts: a Nepali speaker checks them before release.
 
 export const OFFICE = {
   address: "Chandol Chowk, Kathmandu - 04, Nepal",
-  addressNp: "चण्डोल चोक, काठमाडौं - ४",
   phones: ["+977-9768601858", "+977-9768601859"],
   email: "salina0124@gmail.com",
   map: "https://www.google.com/maps?q=27.725153866044774,85.33718287246091&z=17&output=embed",
@@ -18,7 +16,7 @@ export const OFFERINGS = [
     path: "/ride-to-own",
     status: "Pilot from March 2027",
     name: "Drivra Ride to Own",
-    np: "किस्ता तिर्दै बाइक आफ्नो बनाउनुहोस्।",
+    photo: "/assets/finance.jpg",
     tagline:
       "Ride one of our two-wheelers from day one and own it through fixed instalments you can afford in weak weeks.",
   },
@@ -27,7 +25,7 @@ export const OFFERINGS = [
     path: "/fleet",
     status: "On the road in Kathmandu",
     name: "Drivra Fleet",
-    np: "Yango मा Drivra मार्फत राइड गर्नुहोस्।",
+    photo: "/assets/fleet.jpg",
     tagline:
       "Ride on Yango through our fleet park with your own two-wheeler, or drive one of ours as a salaried driver.",
   },
@@ -81,11 +79,6 @@ export const RIDE_TO_OWN = {
     "We are building tools that read your ride record to see whether you qualify, which plan fits your weak weeks, and when your income starts to fall, so we can call you and offer skip days before you fall behind.",
     "Our staff make every decision and can show you the reasons. Your data is used with your consent and never sold.",
   ],
-  women: {
-    title: "Women riders welcome",
-    np: "महिला राइडरहरूलाई स्वागत छ।",
-    body: "From January 2027 we are recruiting women for Ride to Own, with onboarding led by women on our team, scooter training and help getting a licence.",
-  },
 };
 
 export const FLEET = {
@@ -114,6 +107,7 @@ export const MORE = [
     id: "express",
     path: "/express",
     name: "Drivra Express",
+    photo: "/assets/logistics.jpg",
     tagline: "A B2B delivery platform we built for businesses in the Kathmandu Valley.",
     body: "Merchants book a pickup, parcels move through a central hub, and customers follow each one by tracking code, with cash on delivery.",
   },
