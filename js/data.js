@@ -219,7 +219,7 @@ export const TEAM = [
   {
     name: "Ayush Subedi",
     role: "Co-founder",
-    bio: "Former CTO of Tootle, with deep expertise in ride-hailing platforms and scalable software systems. Builds AI products.",
+    bio: "Principal AI engineer. Former CTO of Tootle, former CEO of Code for Nepal, and formerly with the World Bank. Deep expertise in ride-hailing platforms and scalable software systems.",
   },
   {
     name: "Salina Sharma",

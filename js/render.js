@@ -17,8 +17,8 @@ import {
   HOW_WE_WORK,
   VALUES,
   CAREERS,
-} from "./data.js?v=20261216a";
-import { art } from "./art.js?v=20261216a";
+} from "./data.js?v=20261216b";
+import { art } from "./art.js?v=20261216b";
 
 const pad = (i) => String(i + 1).padStart(2, "0");
 const lower = (t) => t.charAt(0).toLowerCase() + t.slice(1);

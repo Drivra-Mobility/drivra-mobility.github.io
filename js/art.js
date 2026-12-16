@@ -1,146 +1,25 @@
-// Small flat drawings for stages and flows. Ink hairlines, one green accent,
-// colours from the CSS tokens (see "stage art" in style.css). Photos come first;
-// these only explain steps. Motion: one dot on a path and a draw-in on reveal,
-// both stopped under prefers-reduced-motion (main.js and style.css).
-
-const GROUND = `<line class="a-sf" x1="8" y1="88" x2="152" y2="88"/>`;
-
-function svg(body) {
-  return `<svg class="art" viewBox="0 0 160 100" aria-hidden="true" focusable="false">${body}</svg>`;
-}
-
-function dot(path, dur = "3.6s") {
-  return `<circle class="a-dot" r="3.5"><animateMotion dur="${dur}" repeatCount="indefinite" path="${path}"/></circle>`;
-}
-
-function building(x) {
-  return `
-    <path class="a-ln" d="M${x - 6},40 L${x + 16},26 L${x + 38},40"/>
-    <rect class="a-ln a-bg" x="${x - 2}" y="40" width="36" height="48"/>
-    <rect class="a-sf" x="${x + 3}" y="48" width="8" height="8"/>
-    <rect class="a-sf" x="${x + 21}" y="48" width="8" height="8"/>
-    <rect class="a-ac" x="${x + 11}" y="66" width="10" height="22"/>`;
-}
+// Step drawings for stages and flows, drawn by hand in one ink line style: ground line, ink
+// outlines, paper fills, faint grey detail, tube limbs, one green mass (green is Drivra).
+// Colours come from the CSS tokens (see "stage art" in style.css). Photos come first; these
+// only explain steps. Motion (the coin on fares and payout, the tick on register) stops under
+// prefers-reduced-motion (main.js and style.css).
 
 const ART = {
-  office: () =>
-    svg(`${GROUND}
-    <path class="a-ln" d="M40,38 L84,14 L128,38"/>
-    <rect class="a-ln a-bg" x="48" y="38" width="72" height="50"/>
-    <rect class="a-sf" x="58" y="48" width="14" height="12"/>
-    <rect class="a-sf" x="96" y="48" width="14" height="12"/>
-    <rect class="a-ac" x="77" y="62" width="14" height="26"/>
-    <path class="a-sf a-dash" d="M10,80 H70"/>
-    ${dot("M10,80 H70", "3s")}`),
-
-  register: () =>
-    svg(`${GROUND}
-    <rect class="a-ln a-bg" x="20" y="50" width="34" height="24" rx="2"/>
-    <circle class="a-sf" cx="30" cy="62" r="5"/>
-    <path class="a-sf" d="M39,58 H49 M39,66 H46"/>
-    <rect class="a-ln a-bg" x="70" y="8" width="42" height="80" rx="5"/>
-    <path class="a-sf" d="M85,15 H97"/>
-    <circle class="a-ac" cx="91" cy="44" r="13"/>
-    <path class="a-tick a-draw" pathLength="1" d="M85,44 L89.5,48.5 L97.5,39.5"/>
-    <path class="a-sf" d="M80,68 H102 M84,75 H98"/>`),
-
-  ride: () => {
-    const route = "M20,80 L60,80 L60,50 L100,50 L100,20 L140,20";
-    return svg(`
-    <path class="a-sf" d="M20,8 V92 M60,8 V92 M100,8 V92 M140,8 V92 M8,20 H152 M8,50 H152 M8,80 H152"/>
-    <path class="a-ln a-draw" pathLength="1" d="${route}"/>
-    <circle class="a-ln a-bg" cx="20" cy="80" r="4"/>
-    <circle class="a-acl a-ring" cx="140" cy="20" r="10"/>
-    <circle class="a-ac" cx="140" cy="20" r="4.5"/>
-    ${dot(route, "4s")}`);
-  },
-
-  fares: () =>
-    svg(`${GROUND}
-    <rect class="a-ln a-bg" x="16" y="24" width="32" height="58" rx="4"/>
-    <path class="a-sf" d="M27,31 H37 M23,52 H41 M23,59 H36"/>
-    <path class="a-sf a-dash" d="M56,56 H100"/>
-    <path class="a-ln" d="M95,51 L100,56 L95,61"/>
-    ${dot("M56,56 H100", "2.6s")}
-    ${building(112)}`),
-
-  payout: () =>
-    svg(`${GROUND}
-    ${building(16)}
-    <path class="a-sf a-dash" d="M60,62 H100"/>
-    <path class="a-ln" d="M95,57 L100,62 L95,67"/>
-    ${dot("M60,62 H100", "2.6s")}
-    <path class="a-ln" d="M106,40 L128,27 L150,40 Z"/>
-    <path class="a-ln" d="M112,44 V80 M123,44 V80 M134,44 V80 M145,44 V80 M104,84 H152"/>
-    <circle class="a-ac" cx="128" cy="35" r="2.5"/>`),
-
-  key: () =>
-    svg(`${GROUND}
-    <circle class="a-ac" cx="50" cy="50" r="19"/>
-    <circle class="a-bgf" cx="50" cy="50" r="6.5"/>
-    <path class="a-ln a-bg" d="M69,46 H134 V54 H124 V63 H115 V54 H105 V60 H96 V54 H69 Z"/>
-    <path class="a-sf" d="M24,22 L29,27 M50,14 V21 M76,22 L71,27"/>`),
-
-  team: () =>
-    svg(`${GROUND}
-    <path class="a-sf" d="M46,72 V88 M114,72 V88"/>
-    <circle class="a-ln a-bg" cx="46" cy="36" r="8"/>
-    <path class="a-ln a-bg" d="M30,72 C30,55 36,49 46,49 C56,49 62,55 62,72"/>
-    <circle class="a-ln a-bg" cx="114" cy="36" r="8"/>
-    <path class="a-ac" d="M98,72 C98,55 104,49 114,49 C124,49 130,55 130,72 Z"/>
-    <path class="a-ln" d="M28,72 H132"/>
-    <rect class="a-sf a-bg" x="66" y="20" width="28" height="16" rx="3"/>
-    <circle class="a-ac" cx="73" cy="28" r="1.8"/>
-    <circle class="a-ac" cx="80" cy="28" r="1.8"/>
-    <circle class="a-ac" cx="87" cy="28" r="1.8"/>`),
-
-  bike: () =>
-    svg(`
-    <line class="a-sf" x1="8" y1="88" x2="152" y2="88"/>
-    <circle class="a-ln" cx="40" cy="70" r="17"/>
-    <circle class="a-ln" cx="118" cy="70" r="17"/>
-    <circle class="a-ink" cx="40" cy="70" r="2.5"/>
-    <circle class="a-ink" cx="118" cy="70" r="2.5"/>
-    <path class="a-ln a-draw" pathLength="1" d="M40,70 H70 L84,48 H108 L118,70 M108,48 L102,30 H92 M64,44 H88"/>
-    <circle class="a-acl a-ring" cx="140" cy="18" r="10"/>
-    <circle class="a-ac" cx="140" cy="18" r="4.5"/>`),
-
-  help: () =>
-    svg(`
-    <rect class="a-ln a-bg" x="20" y="14" width="70" height="36" rx="4"/>
-    <path class="a-ln a-bg" d="M34,50 L30,61 L46,50"/>
-    <path class="a-ln" d="M50,26 C50,20 61,20 61,27 C61,32 55.5,32 55.5,37"/>
-    <circle class="a-ink" cx="55.5" cy="42" r="1.4"/>
-    <rect class="a-ac" x="66" y="46" width="76" height="32" rx="4"/>
-    <path class="a-ac" d="M122,77 L128,88 L112,77 Z"/>
-    <path class="a-onac" d="M76,57 H130 M76,66 H114"/>`),
-
-  score: () => {
-    const rows = ["1101110", "1111011", "0111110", "1110111"];
-    let cells = "";
-    rows.forEach((row, r) =>
-      [...row].forEach((c, i) => {
-        const x = 30 + i * 15;
-        const y = 14 + r * 15;
-        cells += `<rect class="${c === "1" ? "a-ac" : "a-sf a-bg"}" x="${x}" y="${y}" width="11" height="11"/>`;
-      })
-    );
-    return svg(`${cells}<path class="a-ln a-draw" pathLength="1" d="M30,86 H131"/>`);
-  },
-
-  plan: () => {
-    let blocks = "";
-    [3, 6, 12].forEach((n, r) => {
-      const y = 22 + r * 22;
-      blocks += `<text class="a-tx" x="28" y="${y + 8.5}" text-anchor="end">${n}</text>`;
-      for (let i = 0; i < n; i += 1) {
-        blocks += `<rect class="${n === 6 ? "a-ac" : "a-sf a-bg"}" x="${34 + i * 10}" y="${y}" width="8" height="10"/>`;
-      }
-    });
-    return svg(blocks);
-  },
+  office: '<path class="a-sf" d="M14,92H146"/><rect class="a-ln a-bg" x="78" y="12" width="68" height="80"/><rect class="a-ln a-bg" x="75" y="9" width="74" height="3"/><path class="a-sf" d="M82,17V41M88,17V41M94,17V41M100,17V41M106,17V41M112,17V41M118,17V41M124,17V41M130,17V41M136,17V41M142,17V41"/><rect class="a-ln a-ac" x="75" y="45" width="74" height="5"/><rect class="a-ln a-bg" x="82" y="54" width="60" height="38"/><path class="a-sf" d="M97,54V92M112,54V92M127,54V92M85.8,63L91.8,57M85.8,67L88.8,64"/><rect class="a-ln a-bg" x="97" y="54" width="15" height="38"/><path class="a-ln" d="M102.5,62V69M106.5,62V69"/><path class="a-sf" d="M104.5,54V92"/><path class="a-ln a-bg" d="M67.5,82Q62,73 63,66Q68,72 69.5,82ZM69.5,82Q76,74 75.5,68Q70.5,73 68,82ZM67,82Q66.5,68 69,59Q71.5,68 71,82Z"/><path class="a-ln a-bg" d="M63,82H75L73.5,92H64.5Z"/><g transform="translate(40,0)"><path class="a-tb" d="M0,58.7L-4.5,73.1L-10.8,87.5L-5.85,90.65"/><path class="a-tf" d="M0,58.7L-4.5,73.1L-10.8,87.5L-5.85,90.65"/><path class="a-tb" d="M2.7,58.7L8.1,73.1L11.25,89.75L16.65,90.65"/><path class="a-tf" d="M2.7,58.7L8.1,73.1L11.25,89.75L16.65,90.65"/><path class="a-ln a-bg" d="M-6.3,62.3C-7.2,54.2 -7.65,46.1 -5.85,41.6C-4.32,38.36 -1.44,37.28 1.35,37.28C5.04,37.28 7.74,39.62 7.74,43.4C7.74,49.7 7.2,56 6.75,62.3Z"/><path class="a-tb" d="M0.9,41.6L-3.15,51.05L-6.3,59.15"/><path class="a-tf" d="M0.9,41.6L-3.15,51.05L-6.3,59.15"/><circle class="a-ln a-bg" cx="1.35" cy="29.45" r="6.3"/><path class="a-ink" d="M-4.14,33.05C-5.94,28.1 -4.32,22.7 1.35,22.7C5.04,22.7 7.38,25.04 7.56,27.56C4.68,26.3 1.8,26.93 0.36,29.45C-0.72,31.16 -2.34,32.78 -4.14,33.05Z"/></g>',
+  register: '<path class="a-sf" d="M14,92H146"/><rect class="a-ln a-bg" x="72" y="16" width="32" height="76" rx="4"/><path class="a-sf" d="M84,20.5H92"/><circle class="a-ln a-bg" cx="88" cy="38" r="6"/><path class="a-ln a-bg" d="M78.5,56C78.5,49 82.5,46 88,46C93.5,46 97.5,49 97.5,56Z"/><path class="a-sf" d="M78,64H98M81,70H95"/><rect class="a-ln a-bg" x="20" y="58" width="44" height="30" rx="3"/><rect class="a-sf" x="25" y="64" width="12" height="15"/><circle class="a-sf" cx="31" cy="69.5" r="2.6"/><path class="a-sf" d="M42,66H58M42,72H55M42,78H57"/><circle class="a-ac" cx="108" cy="24" r="11"/><path class="a-tick a-draw" pathLength="1" d="M102.5,24.5L106.5,28.5L113.5,20.5"/>',
+  ride: '<path class="a-sf" d="M14,92H146"/><circle class="a-ln" cx="40" cy="76.5" r="15.5"/><circle class="a-sf" cx="40" cy="76.5" r="11"/><circle class="a-ln" cx="40" cy="76.5" r="2"/><circle class="a-ln" cx="118" cy="76.5" r="15.5"/><circle class="a-sf" cx="118" cy="76.5" r="11"/><circle class="a-ln" cx="118" cy="76.5" r="2"/><path class="a-ln" d="M23.1,70.3A18,18 0 0 1 38.4,58.6M101.7,68.9A18,18 0 0 1 131.8,64.9M70,69L40,76.5M50,57L46,72"/><path class="a-ln" d="M95.5,69Q94,78 84,79L74,79"/><path class="a-tb" d="M76,80L45,73"/><path class="a-tf" d="M76,80L45,73"/><path class="a-ln a-bg" d="M70,64C71,60.5 84,60.5 86.5,64L88,73C88,79 72,79 70,74Z"/><circle class="a-sf" cx="78.5" cy="71.5" r="3.5"/><path class="a-ln a-bg" d="M86,57L98,59L96.5,69.5L85.5,68Z"/><path class="a-sf" d="M87,61L97.4,62.7M86.6,64.5L97,66.2"/><path class="a-ln" d="M106,54L97,61M105.5,47L118,76.5M108,46.3L120,74.5"/><path class="a-ln a-bg" d="M109,45Q115.5,45.5 115.5,50Q115.5,54.5 109,55Z"/><path class="a-ln a-bg" d="M105,50C102,44.5 90,43 80,47L77.5,54C87,56.5 97,57 104.5,56Z"/><path class="a-ln a-bg" d="M78,52.5C72,54 66,54.2 62,53.5C58,51 51,50.5 45,50C41.5,49.7 39.5,52.5 41.5,54.5C53,58 67,58.5 77.5,57Z"/><path class="a-ln" d="M41.5,54.5L31,53.5Q29,53.5 30,55.5L40,59M104,45L97,43.5M102,44.5L103.5,38"/><ellipse class="a-ln a-bg" cx="104.2" cy="36" rx="1.6" ry="2.2"/><path class="a-tb" d="M54,50L73,53L68,72L74,73.5"/><path class="a-tf" d="M54,50L73,53L68,72L74,73.5"/><path class="a-ln a-bg" d="M50,52C48.5,45 48.8,38 50.8,33.5C52.3,30.2 55,29 58,29C61,29 62.6,31 63.1,34C63.8,40 63.6,46 63,52Z"/><path class="a-ln a-bg" d="M51.5,22.5C51.5,16.5 55,14 59,14C63.5,14 65.5,17.5 65.5,22L65,26Q64.5,28 62.5,28H55Q51.5,27.5 51.5,22.5Z"/><path class="a-ink" d="M58.5,18H65.3L65.4,22.5H59Q57.5,20.3 58.5,18Z"/><path class="a-tb" d="M57.5,34L60.5,43L68,47"/><path class="a-tf" d="M57.5,34L60.5,43L68,47"/><path class="a-tb" d="M75,50L95,52.5L90,72L96,73.5"/><path class="a-tf" d="M75,50L95,52.5L90,72L96,73.5"/><path class="a-ln a-ac" d="M68,52C67,45 69,38 72.5,33.5C74.8,30.6 78,29.3 81.5,29.5C85,29.8 87,32 87,35.5C87,40 85.5,44 83.5,47L82,52Z"/><path class="a-tb" d="M83,33.5L93,38.5L99.5,43"/><path class="a-tf a-tac" d="M83,33.5L93,38.5L99.5,43"/><circle class="a-ink" cx="100.5" cy="43.5" r="2"/><path class="a-ln a-bg" d="M77.5,22.5C77.5,16.5 81,14 85,14C89.5,14 91.5,17.5 91.5,22L91,26Q90.5,28 88.5,28H81Q77.5,27.5 77.5,22.5Z"/><path class="a-ink" d="M84.5,18H91.3L91.4,22.5H85Q83.5,20.3 84.5,18Z"/>',
+  fares: '<path class="a-sf" d="M14,92H146"/><rect class="a-ln a-bg" x="16" y="22" width="32" height="70" rx="4"/><path class="a-sf" d="M28,26.5H36"/><path class="a-sf" d="M21,34H43M21,42H43M21,50H43M29,30V62M37,30V62"/><path class="a-ln" d="M24,58L29,46L37,42L40,34"/><circle class="a-ink" cx="24" cy="58" r="2"/><circle class="a-ln a-bg" cx="40" cy="34" r="2.6"/><path class="a-sf" d="M22,70H42M25,76H39"/><path class="a-sf a-dash" d="M56,58H90"/><circle class="a-dot" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M56,58H90"/></circle><path class="a-ln" d="M86,53L91,58L86,63"/><rect class="a-ln a-bg" x="98" y="34" width="48" height="58"/><rect class="a-ln a-bg" x="95" y="31" width="54" height="3"/><path class="a-sf" d="M102,39V53M106,39V53M110,39V53M114,39V53M118,39V53M122,39V53M126,39V53M130,39V53M134,39V53M138,39V53M142,39V53"/><rect class="a-ln a-ac" x="95" y="57" width="54" height="5"/><rect class="a-ln a-bg" x="102" y="66" width="40" height="26"/><path class="a-sf" d="M112,66V92M122,66V92M132,66V92M104.5,75L110.5,69M104.5,79L107.5,76"/><rect class="a-ln a-bg" x="112" y="66" width="10" height="26"/><path class="a-ln" d="M115,74V81M119,74V81"/><path class="a-sf" d="M117,66V92"/>',
+  payout: '<path class="a-sf" d="M14,92H146"/><rect class="a-ln a-bg" x="14" y="34" width="48" height="58"/><rect class="a-ln a-bg" x="11" y="31" width="54" height="3"/><path class="a-sf" d="M18,39V53M22,39V53M26,39V53M30,39V53M34,39V53M38,39V53M42,39V53M46,39V53M50,39V53M54,39V53M58,39V53"/><rect class="a-ln a-ac" x="11" y="57" width="54" height="5"/><rect class="a-ln a-bg" x="18" y="66" width="40" height="26"/><path class="a-sf" d="M28,66V92M38,66V92M48,66V92M20.5,75L26.5,69M20.5,79L23.5,76"/><rect class="a-ln a-bg" x="28" y="66" width="10" height="26"/><path class="a-ln" d="M31,74V81M35,74V81"/><path class="a-sf" d="M33,66V92"/><path class="a-sf a-dash" d="M70,58H104"/><circle class="a-dot" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M70,58H104"/></circle><path class="a-ln" d="M100,53L105,58L100,63"/><rect class="a-ln a-bg" x="115" y="22" width="32" height="70" rx="4"/><path class="a-sf" d="M127,26.5H135"/><rect class="a-ln a-bg" x="121" y="40" width="20" height="12" rx="1"/><circle class="a-sf" cx="131" cy="46" r="3"/><path class="a-sf" d="M120,62H142M123,68H139M123,76H139"/>',
+  key: '<circle class="a-ln" cx="30" cy="50" r="15"/><path class="a-ln a-ac" d="M44,32H62Q68,32 68,38V62Q68,68 62,68H44Q38,68 38,62V38Q38,32 44,32Z"/><circle class="a-ln a-bg" cx="45.5" cy="50" r="4"/><path class="a-ln a-bg" d="M68,43H143Q146,43 146,46V49L141,53H132L128.5,57.5H122L119,53H113L109.5,57.5H103L100,53H68Z"/><path class="a-sf" d="M73,48H138"/><path class="a-sf" d="M44,14L47,21M58,12V20M72,14L69,21"/>',
+  team: '<path class="a-sf" d="M14,92H146"/><g transform="translate(58,0)"><path class="a-tb" d="M-1,55L-1.5,72L-2,89.5L4,90.5"/><path class="a-tf" d="M-1,55L-1.5,72L-2,89.5L4,90.5"/><path class="a-tb" d="M3,55L3.5,72L3,89.5L9,90.5"/><path class="a-tf" d="M3,55L3.5,72L3,89.5L9,90.5"/><path class="a-ln a-bg" d="M-7,59C-8,50 -8.5,41 -6.5,36C-4.8,32.4 -1.6,31.2 1.5,31.2C5.6,31.2 8.6,33.8 8.6,38C8.6,45 8,52 7.5,59Z"/><path class="a-tb" d="M2,36L9,47L21.5,50.5"/><path class="a-tf" d="M2,36L9,47L21.5,50.5"/><circle class="a-ln a-bg" cx="1.5" cy="22.5" r="7"/><path class="a-ink" d="M-4.6,26.5C-6.6,21 -4.8,15 1.5,15C5.6,15 8.2,17.6 8.4,20.4C5.2,19 2,19.7 0.4,22.5C-0.8,24.4 -2.6,26.2 -4.6,26.5Z"/></g><g transform="matrix(-1,0,0,1,102,0)"><path class="a-tb" d="M-1,55L-1.5,72L-2,89.5L4,90.5"/><path class="a-tf" d="M-1,55L-1.5,72L-2,89.5L4,90.5"/><path class="a-tb" d="M3,55L3.5,72L3,89.5L9,90.5"/><path class="a-tf" d="M3,55L3.5,72L3,89.5L9,90.5"/><path class="a-ln a-ac" d="M-7,59C-8,50 -8.5,41 -6.5,36C-4.8,32.4 -1.6,31.2 1.5,31.2C5.6,31.2 8.6,33.8 8.6,38C8.6,45 8,52 7.5,59Z"/><path class="a-tb" d="M2,36L9,47L21.5,50.5"/><path class="a-tf a-tac" d="M2,36L9,47L21.5,50.5"/><circle class="a-ln a-bg" cx="1.5" cy="22.5" r="7"/><path class="a-ink" d="M-4.6,26.5C-6.6,21 -4.8,15 1.5,15C5.6,15 8.2,17.6 8.4,20.4C5.2,19 2,19.7 0.4,22.5C-0.8,24.4 -2.6,26.2 -4.6,26.5Z"/></g>',
+  bike: '<path class="a-sf" d="M14,92H146"/><circle class="a-ln" cx="40" cy="76.5" r="15.5"/><circle class="a-sf" cx="40" cy="76.5" r="11"/><circle class="a-ln" cx="40" cy="76.5" r="2"/><circle class="a-ln" cx="118" cy="76.5" r="15.5"/><circle class="a-sf" cx="118" cy="76.5" r="11"/><circle class="a-ln" cx="118" cy="76.5" r="2"/><path class="a-ln" d="M23.1,70.3A18,18 0 0 1 38.4,58.6M101.7,68.9A18,18 0 0 1 131.8,64.9M70,69L40,76.5M50,57L46,72"/><path class="a-ln" d="M95.5,69Q94,78 84,79L74,79"/><path class="a-tb" d="M76,80L45,73"/><path class="a-tf" d="M76,80L45,73"/><path class="a-ln a-bg" d="M70,64C71,60.5 84,60.5 86.5,64L88,73C88,79 72,79 70,74Z"/><circle class="a-sf" cx="78.5" cy="71.5" r="3.5"/><path class="a-ln a-bg" d="M86,57L98,59L96.5,69.5L85.5,68Z"/><path class="a-sf" d="M87,61L97.4,62.7M86.6,64.5L97,66.2"/><path class="a-ln" d="M106,54L97,61M105.5,47L118,76.5M108,46.3L120,74.5"/><path class="a-ln a-bg" d="M109,45Q115.5,45.5 115.5,50Q115.5,54.5 109,55Z"/><path class="a-ln a-bg" d="M105,50C102,44.5 90,43 80,47L77.5,54C87,56.5 97,57 104.5,56Z"/><path class="a-ln a-bg" d="M78,52.5C72,54 66,54.2 62,53.5C58,51 51,50.5 45,50C41.5,49.7 39.5,52.5 41.5,54.5C53,58 67,58.5 77.5,57Z"/><path class="a-ln" d="M41.5,54.5L31,53.5Q29,53.5 30,55.5L40,59M104,45L97,43.5M102,44.5L103.5,38"/><ellipse class="a-ln a-bg" cx="104.2" cy="36" rx="1.6" ry="2.2"/><path class="a-tb" d="M99,44L95.5,43.2"/><path class="a-tf" d="M99,44L95.5,43.2"/><path class="a-ln a-ac" d="M80,34C74,26 71,22.5 71,18.5C71,13.5 75,9.5 80,9.5C85,9.5 89,13.5 89,18.5C89,22.5 86,26 80,34Z"/><circle class="a-ln a-bg" cx="80" cy="18.5" r="3.4"/><path class="a-sf" d="M65.5,11.5A16,16 0 0 0 65.5,25.5M94.5,11.5A16,16 0 0 1 94.5,25.5M60,7.5A22,22 0 0 0 60,29.5M100,7.5A22,22 0 0 1 100,29.5"/>',
+  help: '<path class="a-sf" d="M14,92H146"/><g transform="matrix(-1,0,0,1,116,0)"><path class="a-ln a-ac" d="M-6.44,61.64C-7.36,53.36 -7.82,45.08 -5.98,40.48C-4.42,37.17 -1.47,36.06 1.38,36.06C5.15,36.06 7.91,38.46 7.91,42.32C7.91,48.76 7.36,55.2 6.9,61.64Z"/><path class="a-tb" d="M1.84,40.48L4.6,50.6L13.8,53.36"/><path class="a-tf a-tac" d="M1.84,40.48L4.6,50.6L13.8,53.36"/><circle class="a-ln a-bg" cx="1.38" cy="28.06" r="6.44"/><path class="a-ink" d="M-4.23,31.74C-6.07,26.68 -4.42,21.16 1.38,21.16C5.15,21.16 7.54,23.55 7.73,26.13C4.78,24.84 1.84,25.48 0.37,28.06C-0.74,29.81 -2.39,31.46 -4.23,31.74Z"/></g><path class="a-ln a-bg" d="M84,60H146V92H84Z"/><path class="a-sf" d="M90,66H140"/><g transform="translate(56,0)"><path class="a-tb" d="M-0.92,57.96L-1.38,73.6L-1.84,89.7L3.68,90.62"/><path class="a-tf" d="M-0.92,57.96L-1.38,73.6L-1.84,89.7L3.68,90.62"/><path class="a-tb" d="M2.76,57.96L3.22,73.6L2.76,89.7L8.28,90.62"/><path class="a-tf" d="M2.76,57.96L3.22,73.6L2.76,89.7L8.28,90.62"/><path class="a-ln a-bg" d="M-6.44,61.64C-7.36,53.36 -7.82,45.08 -5.98,40.48C-4.42,37.17 -1.47,36.06 1.38,36.06C5.15,36.06 7.91,38.46 7.91,42.32C7.91,48.76 7.36,55.2 6.9,61.64Z"/><path class="a-tb" d="M1.84,40.48L4.6,50.6L13.8,53.36"/><path class="a-tf" d="M1.84,40.48L4.6,50.6L13.8,53.36"/><circle class="a-ln a-bg" cx="1.38" cy="28.06" r="6.44"/><path class="a-ink" d="M-4.23,31.74C-6.07,26.68 -4.42,21.16 1.38,21.16C5.15,21.16 7.54,23.55 7.73,26.13C4.78,24.84 1.84,25.48 0.37,28.06C-0.74,29.81 -2.39,31.46 -4.23,31.74Z"/></g><path class="a-ln a-bg" d="M27,2H53Q56,2 56,5V14Q56,17 53,17H50L51,21L44,17H27Q24,17 24,14V5Q24,2 27,2Z"/><path class="a-ln" d="M36.8,6.6C36.8,3.9 43.2,3.9 43.2,7.2C43.2,9.6 40,9.6 40,12"/><circle class="a-ink" cx="40" cy="14.4" r="1.1"/><path class="a-ln a-bg" d="M101,2H137Q140,2 140,5V14Q140,17 137,17H119L118,21L112,17H101Q98,17 98,14V5Q98,2 101,2Z"/><path class="a-ln" d="M103.5,7.5H134.5M103.5,12H124"/>',
+  score: '<rect class="a-ln a-bg" x="20" y="18" width="84" height="70" rx="3"/><path class="a-ln" d="M20,30H104"/><path class="a-ln" d="M36,13V23M88,13V23"/><circle class="a-ac" cx="29.75" cy="41.75" r="3"/><circle class="a-ac" cx="40.25" cy="41.75" r="3"/><circle class="a-sf" cx="50.75" cy="41.75" r="3"/><circle class="a-ac" cx="61.25" cy="41.75" r="3"/><circle class="a-ac" cx="71.75" cy="41.75" r="3"/><circle class="a-ac" cx="82.25" cy="41.75" r="3"/><circle class="a-sf" cx="92.75" cy="41.75" r="3"/><circle class="a-ac" cx="29.75" cy="52.75" r="3"/><circle class="a-ac" cx="40.25" cy="52.75" r="3"/><circle class="a-ac" cx="50.75" cy="52.75" r="3"/><circle class="a-ac" cx="61.25" cy="52.75" r="3"/><circle class="a-sf" cx="71.75" cy="52.75" r="3"/><circle class="a-ac" cx="82.25" cy="52.75" r="3"/><circle class="a-ac" cx="92.75" cy="52.75" r="3"/><circle class="a-sf" cx="29.75" cy="63.75" r="3"/><circle class="a-ac" cx="40.25" cy="63.75" r="3"/><circle class="a-ac" cx="50.75" cy="63.75" r="3"/><circle class="a-ac" cx="61.25" cy="63.75" r="3"/><circle class="a-ac" cx="71.75" cy="63.75" r="3"/><circle class="a-ac" cx="82.25" cy="63.75" r="3"/><circle class="a-sf" cx="92.75" cy="63.75" r="3"/><circle class="a-ac" cx="29.75" cy="74.75" r="3"/><circle class="a-ac" cx="40.25" cy="74.75" r="3"/><circle class="a-ac" cx="50.75" cy="74.75" r="3"/><circle class="a-sf" cx="61.25" cy="74.75" r="3"/><circle class="a-ac" cx="71.75" cy="74.75" r="3"/><circle class="a-ac" cx="82.25" cy="74.75" r="3"/><circle class="a-ac" cx="92.75" cy="74.75" r="3"/><circle class="a-ln a-bg" cx="124" cy="70" r="18"/><path class="a-ln" d="M124,59V70L132,75"/><path class="a-sf" d="M124,54.5V56.5M139.5,70H137.5M124,85.5V83.5M108.5,70H110.5"/>',
+  plan: '<rect class="a-ln a-bg" x="12" y="14" width="40" height="66" rx="3"/><path class="a-ln" d="M18,73V37M32,73V37M46,73V37"/><text class="a-tx" x="32" y="94" text-anchor="middle">3</text><rect class="a-ln a-ac" x="60" y="14" width="40" height="66" rx="3"/><path class="a-onac" d="M66,73V51M71.6,73V51M77.2,73V51M82.8,73V51M88.4,73V51M94,73V51"/><text class="a-tx" x="80" y="94" text-anchor="middle">6</text><rect class="a-ln a-bg" x="108" y="14" width="40" height="66" rx="3"/><path class="a-ln" d="M114,73V61M116.55,73V61M119.09,73V61M121.64,73V61M124.18,73V61M126.73,73V61M129.27,73V61M131.82,73V61M134.36,73V61M136.91,73V61M139.45,73V61M142,73V61"/><text class="a-tx" x="128" y="94" text-anchor="middle">12</text>',
 };
 
 export function art(name) {
-  return ART[name] ? ART[name]() : "";
+  return ART[name]
+    ? `<svg class="art" viewBox="0 0 160 100" aria-hidden="true" focusable="false">${ART[name]}</svg>`
+    : "";
 }

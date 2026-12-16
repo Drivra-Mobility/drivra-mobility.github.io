@@ -1,4 +1,4 @@
-import { TEAM, MORE } from "./data.js?v=20261216a";
+import { TEAM, MORE } from "./data.js?v=20261216b";
 import {
   renderHome,
   renderRideToOwn,
@@ -8,7 +8,7 @@ import {
   renderAbout,
   renderCareers,
   renderContact,
-} from "./render.js?v=20261216a";
+} from "./render.js?v=20261216b";
 
 const app = document.getElementById("app");
 const menuToggle = document.getElementById("menu-toggle");

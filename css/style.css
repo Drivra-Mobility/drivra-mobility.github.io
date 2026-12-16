@@ -1310,7 +1310,7 @@ img {
   }
 }
 
-/* — stage art (js/art.js): ink hairlines, one accent, flat — */
+/* stage art (js/art.js): hand-drawn ink line, paper fills, one accent, flat */
 
 .art {
   overflow: visible;
@@ -1334,10 +1334,6 @@ img {
   fill: var(--color-bg);
 }
 
-.art .a-bgf {
-  fill: var(--color-bg);
-}
-
 .art .a-ac,
 .art .a-dot {
   fill: var(--color-accent);
@@ -1347,14 +1343,26 @@ img {
   fill: var(--color-text);
 }
 
-.art .a-acl {
+/* tube limbs: a thick ink stroke with a paper (or green) stroke on top */
+.art .a-tb,
+.art .a-tf {
   fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.art .a-ring {
-  stroke-dasharray: 2 4;
+.art .a-tb {
+  stroke: var(--color-text);
+  stroke-width: 6.4;
+}
+
+.art .a-tf {
+  stroke: var(--color-bg);
+  stroke-width: 3.4;
+}
+
+.art .a-tf.a-tac {
+  stroke: var(--color-accent);
 }
 
 .art .a-dash {
