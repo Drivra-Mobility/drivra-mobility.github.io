@@ -4,10 +4,13 @@
     <loc>https://www.drivra.com.np/</loc>
   </url>
   <url>
-    <loc>https://www.drivra.com.np/ride-to-own</loc>
+    <loc>https://www.drivra.com.np/fleet</loc>
   </url>
   <url>
-    <loc>https://www.drivra.com.np/fleet</loc>
+    <loc>https://www.drivra.com.np/aggregator</loc>
+  </url>
+  <url>
+    <loc>https://www.drivra.com.np/ride-to-own</loc>
   </url>
   <url>
     <loc>https://www.drivra.com.np/about</loc>

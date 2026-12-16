@@ -1,6 +1,27 @@
 // HTML templates for each route. Pure functions: data in, markup out.
 
-import { OFFICE, OFFERINGS, RIDE_TO_OWN, FLEET, MORE, MISSION, VISION, ENGINE } from "./data.js?v=20261215c";
+import {
+  OFFICE,
+  PARTNERS,
+  PARTNER_NOTE,
+  OFFERINGS,
+  HOW_IT_WORKS,
+  WHY,
+  HOME_FAQ,
+  FLEET,
+  AGGREGATOR,
+  RIDE_TO_OWN,
+  MORE,
+  MISSION,
+  VISION,
+  HOW_WE_WORK,
+  VALUES,
+  CAREERS,
+} from "./data.js?v=20261216a";
+import { art } from "./art.js?v=20261216a";
+
+const pad = (i) => String(i + 1).padStart(2, "0");
+const lower = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 
 function photoSlot(alt, photo, extraClass = "reveal") {
   return `
@@ -9,6 +30,11 @@ function photoSlot(alt, photo, extraClass = "reveal") {
         <img src="${photo}" alt="${alt}" loading="lazy">
       </div>
     </section>`;
+}
+
+function partnerLogo(id, cls = "partner-logo") {
+  const p = PARTNERS[id];
+  return p ? `<img src="${p.logo}" alt="${p.name}" class="${cls}" width="88" height="36">` : "";
 }
 
 // The one rider action on every page: come to the office.
@@ -31,34 +57,58 @@ function visitPoster(title = "Come and see us at Chandol Chowk.") {
 }
 
 function offeringRow(o, i) {
+  const badge = o.partner ? `<span class="row-partner">with ${partnerLogo(o.partner, "partner-logo partner-logo-sm")}</span>` : "";
   return `
     <a href="${o.path}" class="venture-row${o.photo ? "" : " venture-row-text"} reveal" style="transition-delay:${i * 60}ms">
-      <span class="venture-row-index">${String(i + 1).padStart(2, "0")}</span>
+      <span class="venture-row-index">${pad(i)}</span>
       <div class="venture-row-main">
         <span class="card-kicker">${o.status}</span>
         <h3 class="card-title">${o.name}</h3>
         <p class="card-body">${o.tagline}</p>
+        ${badge}
       </div>
       ${o.photo ? `<div class="venture-row-media"><img src="${o.photo}" alt="${o.name}" loading="lazy"></div>` : ""}
       <span class="card-link">Learn more →</span>
     </a>`;
 }
 
-function steps(list) {
+// A row of stages, each with a drawing from art.js.
+function stages(list) {
   return `
-    <div class="mission-grid mission-grid-4">
+    <ol class="stages stages-${list.length}">
       ${list
         .map(
           (s, i) => `
-        <div class="mission-col reveal" style="transition-delay:${i * 60}ms">
-          <span class="mission-index">${String(i + 1).padStart(2, "0")}</span>
-          <h4>${s.title}</h4>
-          <p>${s.body}</p>
+        <li class="stage reveal" style="transition-delay:${i * 70}ms">
+          <div class="stage-art">${art(s.art)}</div>
+          <div class="stage-body">
+            <span class="stage-index">${pad(i)}</span>
+            <h4>${s.title}</h4>
+            <p>${s.body}</p>
+          </div>
+        </li>`
+        )
+        .join("")}
+    </ol>`;
+}
+
+function points(list, cls = "") {
+  return `
+    <div class="mission-grid ${cls}">
+      ${list
+        .map(
+          (p, i) => `
+        <div class="mission-col point reveal" style="transition-delay:${(i % 3) * 60}ms">
+          <h4>${p.title}</h4>
+          <p>${p.body}</p>
         </div>`
         )
         .join("")}
     </div>`;
 }
+
+const items = (list) => list.map((x) => `<p class="audience-item">${x}</p>`).join("");
+const paras = (list) => list.map((x) => `<p class="body-text">${x}</p>`).join("");
 
 function sectionHead(kicker, title) {
   return `
@@ -70,19 +120,65 @@ function sectionHead(kicker, title) {
       </div>`;
 }
 
+function faq(list, title = "Questions riders ask.") {
+  return `
+    <section class="section">
+      <div class="faq-grid">
+        <div class="reveal">
+          <p class="kicker">FAQ</p>
+          <h2 class="section-title">${title}</h2>
+        </div>
+        <div class="faq reveal" style="transition-delay:70ms">
+          ${list
+            .map(
+              (f) => `
+          <details class="faq-item">
+            <summary>${f.q}</summary>
+            <p>${f.a}</p>
+          </details>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>`;
+}
+
+function otherWays(id) {
+  const rest = OFFERINGS.filter((o) => o.id !== id);
+  return `
+    <section class="section">
+      ${sectionHead("More ways to ride", "Not the right fit? Try another way.")}
+      <div class="venture-list">
+        ${rest.map((o) => offeringRow(o, OFFERINGS.indexOf(o))).join("")}
+      </div>
+    </section>`;
+}
+
 function pageHero(o) {
+  const partner = o.partner
+    ? `<p class="hero-partner">In partnership with ${partnerLogo(o.partner)}</p>`
+    : "";
   return `
     <section class="venture-hero reveal">
       <a href="/" class="back-link">← Home</a>
       <span class="status-label">${o.status}</span>
       <h1 class="venture-title">${o.name}</h1>
       <p class="hero-body">${o.tagline}</p>
+      ${partner}
     </section>
     ${o.photo ? photoSlot(o.name, o.photo) : ""}`;
 }
 
+function joinBlock(title, body) {
+  return `
+        <div class="reveal" style="transition-delay:70ms">
+          <h3 class="subhead">${title}</h3>
+          <p class="body-text">${body}</p>
+          <div class="cta-block">${visitButton()}</div>
+        </div>`;
+}
+
 export function renderHome() {
-  const r2o = RIDE_TO_OWN;
   return `
     <section class="home-hero">
       <div class="reveal">
@@ -91,7 +187,7 @@ export function renderHome() {
         <p class="hero-body">We help people across Nepal earn a steadier income from ride-hailing, and own the two-wheeler they earn with.</p>
         <div class="hero-cta-row">
           ${visitButton()}
-          <a href="/ride-to-own" class="btn btn-secondary">How Ride to Own works</a>
+          <a href="#offer" class="btn btn-secondary">See the three ways</a>
         </div>
       </div>
       <div class="hero-visual reveal">
@@ -146,31 +242,121 @@ export function renderHome() {
     </section>
 
     <section class="section" id="offer">
-      ${sectionHead("What we offer", "Two ways to ride with Drivra.")}
+      ${sectionHead("What we offer", "Three ways to ride with Drivra.")}
       <div class="venture-list">
         ${OFFERINGS.map(offeringRow).join("")}
       </div>
     </section>
 
     <section class="section">
-      ${sectionHead("Drivra Ride to Own", "From your first ride to owning the bike.")}
-      ${steps(r2o.steps)}
+      ${sectionHead("How it works", "From your first visit to a bike of your own.")}
+      ${stages(HOW_IT_WORKS)}
     </section>
 
     <section class="section">
-      <div class="venture-body-grid">
-        <div class="reveal">
-          <p class="kicker">Fair by design</p>
-          <h2 class="section-title">A plan you can keep up with in a weak week.</h2>
-          <p class="body-text body-text-spaced">${r2o.data[1]}</p>
-        </div>
-        <div class="reveal" style="transition-delay:70ms">
-          ${r2o.fair.map((f) => `<p class="audience-item">${f}</p>`).join("")}
+      ${sectionHead("Why Drivra", "Why ride with Drivra.")}
+      ${points(WHY)}
+    </section>
+
+    <section class="section section-tight">
+      <div class="partner-band reveal">
+        <p class="kicker">Our partner</p>
+        <div class="partner-band-main">
+          ${partnerLogo("yango", "partner-logo partner-logo-lg")}
+          <div>
+            <p class="body-text">Drivra is a Yango fleet park in Kathmandu. Riders sign up on Yango through us, and we pay them their fares.</p>
+            <p class="body-text text-muted">${PARTNER_NOTE}</p>
+          </div>
         </div>
       </div>
     </section>
 
+    ${faq(HOME_FAQ)}
+
     ${visitPoster()}`;
+}
+
+export function renderFleet() {
+  const o = OFFERINGS.find((x) => x.id === "fleet");
+  const f = FLEET;
+  return `
+    ${pageHero(o)}
+
+    <section class="section section-tight">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <h3 class="subhead">What it is</h3>
+          ${paras(f.intro)}
+        </div>
+        <div class="reveal" style="transition-delay:70ms">
+          <h3 class="subhead">Who it's for</h3>
+          ${items(f.who)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      ${sectionHead("How to join", "Four steps to your first ride.")}
+      ${stages(f.join)}
+    </section>
+
+    <section class="section section-tight">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <h3 class="subhead">What you get</h3>
+          ${items(f.get)}
+        </div>
+        ${joinBlock("Join the fleet", "Bring your driving licence to our office. Our team will answer your questions and get you on the road.")}
+      </div>
+    </section>
+
+    ${faq(f.faq)}
+
+    ${otherWays(o.id)}`;
+}
+
+export function renderAggregator() {
+  const o = OFFERINGS.find((x) => x.id === "aggregator");
+  const a = AGGREGATOR;
+  return `
+    ${pageHero(o)}
+
+    <section class="section section-tight">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <h3 class="subhead">What it is</h3>
+          ${paras(a.intro)}
+        </div>
+        <div class="reveal" style="transition-delay:70ms">
+          <h3 class="subhead">Who it's for</h3>
+          ${items(a.who)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      ${sectionHead("How you get paid", "You ride. Yango pays Drivra. We pay you.")}
+      ${stages(a.flow)}
+    </section>
+
+    <section class="section">
+      ${sectionHead("How to join", "Four steps to your first ride.")}
+      ${stages(a.join)}
+    </section>
+
+    <section class="section section-tight">
+      <div class="venture-body-grid">
+        <div class="reveal">
+          <h3 class="subhead">What you get</h3>
+          ${items(a.get)}
+        </div>
+        ${joinBlock("Ride with us", "Come to our office with your driving licence and your two-wheeler. We will sign you up on Yango.")}
+      </div>
+    </section>
+
+    ${faq(a.faq)}
+
+    ${otherWays(o.id)}`;
 }
 
 export function renderRideToOwn() {
@@ -183,36 +369,40 @@ export function renderRideToOwn() {
       <div class="venture-body-grid">
         <div class="reveal">
           <h3 class="subhead">The problem we solve</h3>
-          ${r.problem.map((p) => `<p class="body-text">${p}</p>`).join("")}
+          ${paras(r.problem)}
         </div>
         <div class="reveal" style="transition-delay:70ms">
           <h3 class="subhead">Who it's for</h3>
-          <p class="audience-item">Riders in our fleet and our Yango park who want a bike of their own</p>
-          <p class="audience-item">People from across Nepal who come to Kathmandu for ride-hailing work</p>
-          <p class="audience-item">Riders who cannot get a bank loan or pay a large down payment</p>
+          ${items([
+            "Riders in Drivra Fleet and Drivra Aggregator who want a bike of their own",
+            "People from across Nepal who come to Kathmandu for ride-hailing work",
+            "Riders who cannot get a bank loan or pay a large down payment",
+          ])}
         </div>
       </div>
     </section>
 
     <section class="section">
       ${sectionHead("How it works", "Ride, qualify, pick a plan, own it.")}
-      ${steps(r.steps)}
+      ${stages(r.steps)}
     </section>
 
     <section class="section">
       <div class="venture-body-grid">
         <div class="reveal">
           <h3 class="subhead">What's fair about it</h3>
-          ${r.fair.map((f) => `<p class="audience-item">${f}</p>`).join("")}
+          ${items(r.fair)}
         </div>
         <div class="reveal" style="transition-delay:70ms">
           <h3 class="subhead">How you pay</h3>
           ${r.pay.map((p) => `<p class="body-text"><strong>${p.title}.</strong> ${p.body}</p>`).join("")}
-          <h3 class="subhead subhead-spaced">Your record, our tools</h3>
-          ${r.data.map((p) => `<p class="body-text">${p}</p>`).join("")}
+          <h3 class="subhead subhead-spaced">Your record</h3>
+          ${paras(r.care)}
         </div>
       </div>
     </section>
+
+    ${faq(r.faq)}
 
     <section class="section section-tight">
       <div class="venture-body-grid">
@@ -222,45 +412,9 @@ export function renderRideToOwn() {
           <div class="cta-block">${visitButton()}</div>
         </div>
       </div>
-    </section>`;
-}
-
-export function renderFleet() {
-  const o = OFFERINGS.find((x) => x.id === "fleet");
-  const f = FLEET;
-  return `
-    ${pageHero(o)}
-
-    <section class="section">
-      ${sectionHead("Two ways in", "Ride your own bike, or one of ours.")}
-      <div class="mission-grid mission-grid-2">
-        ${f.ways
-          .map(
-            (w, i) => `
-          <div class="mission-col reveal" style="transition-delay:${i * 60}ms">
-            <span class="mission-index">${String(i + 1).padStart(2, "0")}</span>
-            <h4>${w.title}</h4>
-            <p>${w.body}</p>
-          </div>`
-          )
-          .join("")}
-      </div>
     </section>
 
-    <section class="section section-tight">
-      <div class="venture-body-grid">
-        <div class="reveal">
-          <h3 class="subhead">What you get</h3>
-          ${f.extras.map((e) => `<p class="audience-item">${e}</p>`).join("")}
-          <p class="body-text body-text-spaced">${f.platforms}</p>
-        </div>
-        <div class="reveal" style="transition-delay:70ms">
-          <h3 class="subhead">Join the fleet</h3>
-          <p class="body-text">Bring your licence and come to our office. Our team will register you and answer your questions.</p>
-          <div class="cta-block">${visitButton()}</div>
-        </div>
-      </div>
-    </section>`;
+    ${otherWays(o.id)}`;
 }
 
 export function renderMore(m) {
@@ -303,36 +457,49 @@ export function renderAbout(team = []) {
     <section class="section section-tight">
       <div class="venture-body-grid">
         <div class="reveal">
-          <h3 class="subhead">How we work</h3>
-          <p class="body-text">${ENGINE}</p>
-          <p class="body-text">On top of it we run <a href="/fleet" class="inline-link">Drivra Fleet</a> and are building <a href="/ride-to-own" class="inline-link">Drivra Ride to Own</a>.</p>
+          <h3 class="subhead">What we do</h3>
+          <p class="body-text">Drivra is a ride-hailing fleet company in Kathmandu. We offer three ways to ride:</p>
+          ${OFFERINGS.map((o) => `<p class="audience-item"><a href="${o.path}" class="inline-link">${o.name}</a>: ${lower(o.tagline)}</p>`).join("")}
         </div>
         <div class="reveal" style="transition-delay:70ms">
-          <h3 class="subhead">Also from Drivra</h3>
-          ${MORE.map((m) => `<p class="audience-item"><a href="${m.path}" class="inline-link">${m.name}</a>: ${m.tagline.charAt(0).toLowerCase()}${m.tagline.slice(1)}</p>`).join("")}
+          <h3 class="subhead">How we work</h3>
+          ${paras(HOW_WE_WORK)}
+          <h3 class="subhead subhead-spaced">Also from Drivra</h3>
+          ${MORE.map((m) => `<p class="audience-item"><a href="${m.path}" class="inline-link">${m.name}</a>: ${lower(m.tagline)}</p>`).join("")}
         </div>
       </div>
     </section>
 
     <section class="section">
-      ${sectionHead("Who's building it", "Led by a woman CEO, in Kathmandu.")}
+      ${sectionHead("What we stand for", "Fair terms, decided by people.")}
+      ${points(VALUES, "mission-grid-4")}
+    </section>
+
+    <section class="section">
+      ${sectionHead("Our team", "The people behind Drivra.")}
       <div class="team-list">
         ${team.map(teamCard).join("")}
       </div>
-    </section>`;
+    </section>
+
+    ${visitPoster()}`;
 }
 
 export function renderCareers() {
   return `
     <section class="page-hero reveal">
       <h1 class="page-title">Work with us</h1>
-      <p class="hero-body">We hire riders, fleet drivers and office staff in Kathmandu. Come to our office, or send us your CV.</p>
+      <p class="hero-body">We hire fleet drivers, riders and office staff in Kathmandu. Bring your CV to our office and talk to our team.</p>
+    </section>
+
+    <section class="section section-tight">
+      ${sectionHead("Who we hire", "Three ways to work with Drivra.")}
+      ${points(CAREERS)}
     </section>
 
     <section class="section section-tight">
       <div class="hero-cta-row reveal">
         ${visitButton()}
-        <a href="mailto:${OFFICE.email}" class="btn btn-secondary">Send us your CV</a>
       </div>
     </section>`;
 }
@@ -341,7 +508,7 @@ export function renderContact() {
   return `
     <section class="page-hero reveal">
       <h1 class="page-title">Visit our office</h1>
-      <p class="hero-body">To ride with Drivra or join Ride to Own, come and talk to our team.</p>
+      <p class="hero-body">To ride with Drivra, ask about Ride to Own or work with us, come and talk to our team.</p>
     </section>
 
     <section class="section">
@@ -354,9 +521,6 @@ export function renderContact() {
           ${OFFICE.phones
             .map((p) => `<p class="body-text"><a href="tel:${p.replace(/-/g, "")}" class="inline-link">${p}</a></p>`)
             .join("")}
-
-          <h3 class="subhead subhead-spaced">Email</h3>
-          <p class="body-text"><a href="mailto:${OFFICE.email}" class="inline-link">${OFFICE.email}</a></p>
         </div>
         <div class="map-container reveal" style="transition-delay:70ms">
           <iframe

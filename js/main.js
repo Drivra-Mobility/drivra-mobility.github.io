@@ -1,13 +1,14 @@
-import { TEAM, MORE } from "./data.js?v=20261215c";
+import { TEAM, MORE } from "./data.js?v=20261216a";
 import {
   renderHome,
   renderRideToOwn,
   renderFleet,
+  renderAggregator,
   renderMore,
   renderAbout,
   renderCareers,
   renderContact,
-} from "./render.js?v=20261215c";
+} from "./render.js?v=20261216a";
 
 const app = document.getElementById("app");
 const menuToggle = document.getElementById("menu-toggle");
@@ -28,8 +29,22 @@ const PAGES = {
     path: "/",
     title: `${SITE_NAME} | Ride with Drivra. Own your two-wheeler.`,
     description:
-      "Drivra runs a ride-hailing fleet in Kathmandu and is building Ride to Own, so riders can own the two-wheeler they earn with through fixed instalments they can afford in weak weeks.",
+      "Three ways to ride with Drivra in Kathmandu: Drivra Fleet, Drivra Aggregator with Yango, and Drivra Ride to Own, a fair way to own the two-wheeler you earn with.",
     render: () => renderHome(),
+  },
+  fleet: {
+    path: "/fleet",
+    title: `Drivra Fleet | ${SITE_NAME}`,
+    description:
+      "No bike? Drive a Drivra two-wheeler as a salaried driver in Kathmandu. We look after the bike, its GPS tracking and its upkeep.",
+    render: () => renderFleet(),
+  },
+  aggregator: {
+    path: "/aggregator",
+    title: `Drivra Aggregator, with Yango | ${SITE_NAME}`,
+    description:
+      "Have a two-wheeler? Ride on Yango through Drivra's fleet park in Kathmandu. Yango pays your fares to Drivra, and we pay you by bank transfer through ConnectIPS.",
+    render: () => renderAggregator(),
   },
   "ride-to-own": {
     path: "/ride-to-own",
@@ -37,13 +52,6 @@ const PAGES = {
     description:
       "Ride one of our two-wheelers from day one and own it through fixed instalments sized for your weak weeks. Small deposit, fixed price, no late fees. Pilot from March 2027.",
     render: () => renderRideToOwn(),
-  },
-  fleet: {
-    path: "/fleet",
-    title: `Drivra Fleet | ${SITE_NAME}`,
-    description:
-      "Ride on Yango through Drivra's fleet park with your own two-wheeler, or drive one of ours as a salaried driver, in Kathmandu.",
-    render: () => renderFleet(),
   },
   about: {
     path: "/about",
@@ -55,7 +63,7 @@ const PAGES = {
   careers: {
     path: "/careers",
     title: `Careers | ${SITE_NAME}`,
-    description: "Drivra hires riders, fleet drivers and office staff in Kathmandu.",
+    description: "Drivra hires fleet drivers, riders and office staff in Kathmandu. Bring your CV to our office.",
     render: () => renderCareers(),
   },
   contact: {
@@ -85,6 +93,8 @@ function closeMenus() {
   mobileMenu.hidden = true;
   menuToggle.setAttribute("aria-expanded", "false");
 }
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const revealObserver = new IntersectionObserver(
   (entries) => {
@@ -123,6 +133,7 @@ function render() {
   closeMenus();
   window.scrollTo(0, 0);
   observeReveals();
+  if (reduceMotion.matches) app.querySelectorAll("svg.art").forEach((s) => s.pauseAnimations());
 }
 
 function navigate(path) {

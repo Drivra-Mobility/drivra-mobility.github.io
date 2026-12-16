@@ -1206,3 +1206,325 @@ img {
 .page-hero .page-title {
   max-width: 24ch;
 }
+
+/* — stages: a drawing above a hairline with a square node, then the text — */
+
+.stages {
+  --stage-cols: 4;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--stage-cols), 1fr);
+  gap: 48px 32px;
+}
+
+.stages-3 {
+  --stage-cols: 3;
+}
+
+.stages-5 {
+  --stage-cols: 5;
+}
+
+@media (max-width: 1024px) {
+  .stages-4 {
+    --stage-cols: 2;
+  }
+  .stages-5 {
+    --stage-cols: 3;
+  }
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-art {
+  padding-bottom: 18px;
+}
+
+.stage-art .art {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+.stage-body {
+  position: relative;
+  border-top: 1px solid var(--color-divider-strong);
+  padding-top: 20px;
+}
+
+.stage-body::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--color-accent);
+}
+
+.stage-index {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-faint);
+  margin-bottom: 10px;
+}
+
+.stage h4 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.stage p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+@media (max-width: 640px) {
+  .stages {
+    --stage-cols: 1;
+    row-gap: 32px;
+  }
+  .stages-3,
+  .stages-4,
+  .stages-5 {
+    --stage-cols: 1;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 0 20px;
+    align-items: start;
+  }
+  .stage-art {
+    padding: 4px 0 0;
+  }
+}
+
+/* — stage art (js/art.js): ink hairlines, one accent, flat — */
+
+.art {
+  overflow: visible;
+}
+
+.art .a-ln {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art .a-sf {
+  fill: none;
+  stroke: var(--color-faint);
+  stroke-width: 1;
+}
+
+.art .a-bg {
+  fill: var(--color-bg);
+}
+
+.art .a-bgf {
+  fill: var(--color-bg);
+}
+
+.art .a-ac,
+.art .a-dot {
+  fill: var(--color-accent);
+}
+
+.art .a-ink {
+  fill: var(--color-text);
+}
+
+.art .a-acl {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+}
+
+.art .a-ring {
+  stroke-dasharray: 2 4;
+}
+
+.art .a-dash {
+  stroke-dasharray: 3 4;
+}
+
+.art .a-tick {
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art .a-onac {
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.art .a-tx {
+  font-family: var(--font);
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--color-muted);
+}
+
+.art .a-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.js-reveal .reveal .art .a-draw {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s var(--ease-out) 0.2s;
+}
+
+.js-reveal .reveal.is-visible .art .a-draw {
+  stroke-dashoffset: 0;
+}
+
+/* — points: short titled notes in a hairline grid — */
+
+.point h4 {
+  margin-bottom: 8px;
+}
+
+/* — partner logo and band — */
+
+.partner-logo {
+  display: inline-block;
+  height: 28px;
+  width: auto;
+  vertical-align: middle;
+}
+
+.partner-logo-sm {
+  height: 20px;
+}
+
+.partner-logo-lg {
+  height: 44px;
+  flex: none;
+}
+
+.row-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.hero-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.partner-band .kicker {
+  margin-bottom: 24px;
+}
+
+.partner-band-main {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.partner-band-main .body-text {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 640px) {
+  .partner-band-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+/* — FAQ: hairline rows that open in place — */
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+}
+
+@media (max-width: 1024px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.faq {
+  border-top: 1px solid var(--color-divider-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 700;
+  transition: color 0.2s var(--ease-out);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-accent);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-item summary:hover {
+  color: var(--color-accent-700);
+}
+
+.faq-item p {
+  padding: 0 40px 22px 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  max-width: var(--measure);
+}
